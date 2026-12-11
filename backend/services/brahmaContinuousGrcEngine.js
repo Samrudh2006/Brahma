@@ -11,10 +11,27 @@
 
 const crypto = require('crypto');
 
+// Resolve a signing secret from the environment. When it is absent we generate an
+// ephemeral per-process value instead of shipping a public default: nothing forgeable
+// lives in the repo, but the value is not stable across restarts or instances.
+function resolveSigningSecret(envVar) {
+  const fromEnv = process.env[envVar];
+  if (typeof fromEnv === 'string' && fromEnv.trim().length > 0) {
+    return fromEnv.trim();
+  }
+  const ephemeral = crypto.randomBytes(32).toString('hex');
+  console.warn(
+    `[brahma] ${envVar} is not set. Generated an ephemeral per-process secret for this boot. ` +
+    `Anything signed before a restart will not verify after it, and two instances will not agree. ` +
+    `Set ${envVar} in the environment to keep it stable.`
+  );
+  return ephemeral;
+}
+
 class BrahmaContinuousGrcEngine {
   constructor() {
     this.engineName = 'BRAHMA-Continuous-GRC-Auditor';
-    this.attestationSecret = process.env.BRAHMA_GRC_KEY || 'brahma_sovereign_grc_audit_secret_2026';
+    this.attestationSecret = resolveSigningSecret('BRAHMA_GRC_KEY');
   }
 
   /**
