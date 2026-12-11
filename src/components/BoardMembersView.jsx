@@ -350,7 +350,6 @@ function LuminaryAvatar({ member, size = 32, isSummoned = false }) {
           src={member.photo}
           alt={member.name}
           referrerPolicy="no-referrer"
-          crossOrigin="anonymous"
           onLoad={() => setImgLoaded(true)}
           onError={() => setImgError(true)}
           style={{

@@ -36,7 +36,7 @@ const DEFAULT_PROJECTS = [
     description: 'Reciprocal Rank Fusion (RRF) semantic search indexing 100,000+ scientific preprints and API endpoints.',
     identity: 'saraswati',
     identityName: 'SARASWATI',
-    portrait: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=100&h=100&fit=crop&crop=faces',
+    portrait: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=100&h=100&fit=crop&crop=faces',
     status: 'active',
     createdAt: new Date(Date.now() - 3600000 * 72).toISOString(),
     code: 'const rrf_score = (rank_dense, rank_bm25, k=60) => (1/(k+rank_dense)) + (1/(k+rank_bm25));\nconsole.log("RRF Score:", rrf_score(1, 2));'

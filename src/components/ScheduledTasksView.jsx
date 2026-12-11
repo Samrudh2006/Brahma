@@ -26,7 +26,7 @@ const DEFAULT_SCHEDULED_TASKS = [
     prompt: 'Scrape latest AI/ML reasoning papers, quantize new weights to BitNet b1.58, and update RAG vector index.',
     identity: 'saraswati',
     identityName: 'SARASWATI',
-    portrait: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=100&h=100&fit=crop&crop=faces',
+    portrait: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=100&h=100&fit=crop&crop=faces',
     schedule: 'daily',
     status: 'pending',
     createdAt: new Date().toISOString(),

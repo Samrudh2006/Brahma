@@ -25,7 +25,7 @@ const CURATED_GALLERY = [
     title: 'Divine Saraswati Intelligence Matrix',
     prompt: 'Saraswati deity of wisdom and neural computing, cosmic veena strings made of fiber optic light',
     style: 'cosmic-gold',
-    url: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=800&auto=format&fit=crop&q=80'
+    url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&auto=format&fit=crop&q=80'
   },
   {
     id: 'art_3',
