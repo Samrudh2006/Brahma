@@ -63,6 +63,26 @@ class AIGateway {
     const effectiveOpenRouterKey = (activeKey.startsWith('sk-or-') ? activeKey : null) || this.openRouterKey;
     const effectiveDeepSeekKey = (activeKey.startsWith('sk-') && !activeKey.startsWith('sk-or-') ? activeKey : null) || this.deepSeekKey;
 
+    // Honesty guard: with no provider key and no local model endpoint, nothing on this
+    // deployment can answer. Say so instead of synthesising a reply.
+    const hasProviderKey = Boolean(
+      effectiveGroqKey || effectiveGeminiKey || effectiveOpenRouterKey || effectiveDeepSeekKey || this.hfToken
+    );
+    if (!hasProviderKey) {
+      const localModelUp = await this.checkOllama();
+      if (!localModelUp) {
+        onChunk('__THOUGHT__No provider key and no local model endpoint is configured on this deployment.');
+        onChunk(
+          '\n\n**No language model is connected on this deployment.**\n\n' +
+          'Brahma chat needs a provider key (Groq, Gemini, OpenRouter or DeepSeek) in the server ' +
+          'environment, or a local Ollama model, before it can answer. Nothing was generated for ' +
+          'this message.'
+        );
+        onComplete();
+        return;
+      }
+    }
+
     // Priority 0: Sovereign Samrudh Reasoning Engines (Samrudh-3, Samrudh-2, Samrudh-1)
     if (model && model.toLowerCase().startsWith('samrudh')) {
       onChunk(`__THOUGHT__[Sovereign AI] Engaging Samrudh-3 DPO Aligned Reasoning Core (<think> CoT active)...`);
@@ -698,9 +718,9 @@ Active pills: ${JSON.stringify(pills)}${searchContext ? `\n\n${searchContext}` :
       paragraphs.push(`**Temporal Sync:** ${currentDate} · ${currentTime} IST\n\n`);
       paragraphs.push(`Analyzing your query: **"${query}"**\n\n`);
       paragraphs.push(`1. **Systemic Deconstruction:**\n`);
-      paragraphs.push(`Your request has been routed through the **${identity?.domain || 'Universal Master'}** domain. Real-time inference guarantees verified execution with zero hardcoded artifacts.\n\n`);
+      paragraphs.push(`This deployment has no language model connected, so no answer was generated for this message.\n\n`);
       paragraphs.push(`2. **Strategic Resolution:**\n`);
-      paragraphs.push(`* **High-Throughput Frontier Models:** Plug in your Groq or Gemini API key in Settings for uncapped DeepSeek-R1 CoT reasoning.\n`);
+      paragraphs.push(`* **Connecting a model:** a Groq, Gemini, OpenRouter or DeepSeek key set in the server environment enables live answers.\n`);
       paragraphs.push(`* **Soundtrack Engine:** The authentic Brahma orchestral audio is synced to the header sound controller.\n`);
       paragraphs.push(`* **Hands-Free Voice Loop:** Real-time VAD voice agent with continuous Telugu and multilingual comprehension.\n\n`);
       paragraphs.push(`What specific domain shall we explore next?`);
