@@ -6,6 +6,9 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  // The GitHub Pages mirror serves this app from /-Brahma/, so every asset URL
+  // has to carry that prefix. The live host keeps the default root base.
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
   resolve: {
     alias: {

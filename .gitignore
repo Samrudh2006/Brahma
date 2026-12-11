@@ -43,3 +43,5 @@ backend/voice_samples/
 __pycache__/
 *.pyc
 .chrome-temp-profile/
+
+dist/
