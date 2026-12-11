@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://brahma.ai/sitemap.xml
+Sitemap: https://brahma-web.antideploy.com/sitemap.xml
