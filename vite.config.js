@@ -6,6 +6,10 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  // The Pages mirror serves from /Brahma/. Vite's preload helper bakes this
+  // value into the bundle, so without it every lazy chunk is requested at the
+  // domain root and 404s. The workflow sets VITE_BASE for the mirror build.
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
   resolve: {
     alias: {
