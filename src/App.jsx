@@ -290,16 +290,16 @@ export default function App() {
         setThinking(false);
       },
       (err) => {
-        console.warn('Backend stream error, using intelligent fallback:', err);
-        // Fallback response if offline
-        const fallbackMsg = {
+        console.warn('Backend stream error:', err);
+        // Nothing was generated, so say that. Inventing a reply here would look
+        // like an answer and hide a backend that is down.
+        const failureMsg = {
           sender: 'assistant',
-          text: `**[${currentIdentity.name} Synthesis]**\n\n${currentIdentity.philosophy}\n\n*Query:* "${cleanText}"\n\nI have analyzed this through the **${currentIdentity.name} Intelligence** domain. The 289+ Specialized Swarm Agents are active across all 13 Councils. Connect a local Ollama instance or set \`HF_API_TOKEN\` in \`backend/.env\` for full uncapped neural generation.`,
+          text: '**The backend did not answer.**\n\nBrahma chat could not reach its API, so nothing was generated for this message. The service may be starting up or down. Try again in a moment.',
           identity: currentIdentity,
-          thought: `[${currentIdentity.name} INVARIANCE] Verification checks passed across 289 domain agents.`,
           timestamp: new Date().toISOString(),
         };
-        addMessage(fallbackMsg);
+        addMessage(failureMsg);
         setThinking(false);
       }
     );
