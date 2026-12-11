@@ -14,15 +14,40 @@ export const BACKEND_BASE = rawEnvUrl
   : (typeof window !== 'undefined' && window.location.origin ? window.location.origin : '');
 const BASE_URL = API_BASE;
 
+// ─── Timeout ──────────────────────────────────────────────────────────────────
+// A backend that accepts the connection and never answers leaves the caller
+// waiting forever with nothing to show the user. Every call is bounded.
+export const REQUEST_TIMEOUT_MS = 20000;
+const TIMEOUT_MESSAGE = `The backend did not respond within ${Math.round(REQUEST_TIMEOUT_MS / 1000)} seconds.`;
+
+function withTimeout(signal) {
+  if (typeof AbortSignal === 'undefined' || !AbortSignal.timeout) return signal;
+  const timer = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  if (!signal) return timer;
+  return AbortSignal.any ? AbortSignal.any([signal, timer]) : timer;
+}
+
+function isTimeout(err) {
+  return Boolean(err) && (err.name === 'TimeoutError' || err.name === 'AbortError');
+}
+
 // ─── Generic request helper ───────────────────────────────────────────────────
 async function request(path, options = {}) {
   const token = typeof window !== 'undefined' ? localStorage.getItem('brahma-auth-token') : null;
   const authHeaders = token ? { Authorization: `Bearer ${token}` } : {};
+  const { signal, ...rest } = options;
 
-  const response = await fetch(`${BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...authHeaders, ...options.headers },
-    ...options,
-  });
+  let response;
+  try {
+    response = await fetch(`${BASE_URL}${path}`, {
+      ...rest,
+      headers: { 'Content-Type': 'application/json', ...authHeaders, ...options.headers },
+      signal: withTimeout(signal),
+    });
+  } catch (err) {
+    if (isTimeout(err)) throw new Error(TIMEOUT_MESSAGE);
+    throw err;
+  }
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({ error: 'Unknown error' }));
@@ -78,6 +103,11 @@ export const getAvailableModels = () => request('/models');
  */
 export function sendChatStream({ messages, identity, pills, modelSource, userApiKey, model }, onChunk, onDone, onError) {
   const controller = new AbortController();
+  let timedOut = false;
+  const connectTimer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, REQUEST_TIMEOUT_MS);
 
   const storedApiKey = typeof window !== 'undefined' ? localStorage.getItem('brahma-user-api-key') : null;
   const storedModel = typeof window !== 'undefined' ? localStorage.getItem('brahma-preferred-model') : null;
@@ -96,6 +126,7 @@ export function sendChatStream({ messages, identity, pills, modelSource, userApi
     signal: controller.signal,
   })
     .then(async (res) => {
+      clearTimeout(connectTimer);
       if (!res.ok) {
         const err = await res.json().catch(() => ({ error: 'Stream error' }));
         onError(new Error(err.error));
@@ -134,10 +165,18 @@ export function sendChatStream({ messages, identity, pills, modelSource, userApi
       read();
     })
     .catch((err) => {
+      clearTimeout(connectTimer);
+      if (timedOut) {
+        onError(new Error(TIMEOUT_MESSAGE));
+        return;
+      }
       if (err.name !== 'AbortError') onError(err);
     });
 
-  return () => controller.abort();
+  return () => {
+    clearTimeout(connectTimer);
+    controller.abort();
+  };
 }
 
 /**
@@ -150,7 +189,17 @@ export const sendChatFallback = (payload) =>
 export async function uploadFile(file) {
   const formData = new FormData();
   formData.append('file', file);
-  const response = await fetch(`${BASE_URL}/upload`, { method: 'POST', body: formData });
+  let response;
+  try {
+    response = await fetch(`${BASE_URL}/upload`, {
+      method: 'POST',
+      body: formData,
+      signal: withTimeout(),
+    });
+  } catch (err) {
+    if (isTimeout(err)) throw new Error(TIMEOUT_MESSAGE);
+    throw err;
+  }
   if (!response.ok) throw new Error('Upload failed');
   return response.json();
 }
