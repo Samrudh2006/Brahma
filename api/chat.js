@@ -16,7 +16,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method Not Allowed. Use POST.' });
   }
 
-  const backendUrl = process.env.VITE_BACKEND_URL || process.env.BACKEND_URL || 'https://brahma-backend.onrender.com';
+  const backendUrl = process.env.VITE_BACKEND_URL || process.env.BACKEND_URL || 'https://brahma-ai-hmcd.onrender.com';
 
   try {
     const backendRes = await fetch(`${backendUrl.replace(/\/$/, '')}/api/chat`, {
