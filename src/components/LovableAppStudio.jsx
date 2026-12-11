@@ -959,7 +959,7 @@ npm run dev
                 Ready to continue
               </div>
               <p style={{ fontSize: '0.76rem', color: '#8b949e', lineHeight: 1.4, marginBottom: 12 }}>
-                All 289 domain swarm agents verified. Sandboxed container ready for live directives.
+                All {ALL_289_AGENTS.length} domain swarm agents verified. Sandboxed container ready for live directives.
               </p>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
                 <button

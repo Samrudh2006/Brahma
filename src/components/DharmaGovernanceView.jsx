@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ALL_289_AGENTS } from '../data/agentsData';
 import {
   Shield, CheckCircle2, AlertTriangle, Lock, Eye,
   Cpu, FileCheck, Scale, Compass, Activity, Terminal,
@@ -221,7 +222,7 @@ theorem swarm_memory_safety (s : SwarmState) (cmd : Directive) :
   apply zero_trust_invariant_holds
   exact h_valid
 
--- Q.E.D. Proof verified with 0 discrepancies across 289 domain agents.`}
+-- Q.E.D. Proof verified with 0 discrepancies across ${ALL_289_AGENTS.length} domain agents.`}
           </pre>
         </div>
       )}
