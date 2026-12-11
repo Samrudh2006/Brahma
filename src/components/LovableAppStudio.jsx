@@ -99,7 +99,7 @@ module.exports = app;`,
     <div class="card">
       <div class="card-icon">🧠</div>
       <div class="card-title">13 Supreme Councils</div>
-      <div class="card-desc">{ALL_289_AGENTS.length} domain agents orchestrate formal verification, kernel design, and memory bounds.</div>
+      <div class="card-desc">${ALL_289_AGENTS.length} domain agents orchestrate formal verification, kernel design, and memory bounds.</div>
     </div>
     <div class="card">
       <div class="card-icon">⚡</div>
