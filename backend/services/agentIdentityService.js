@@ -10,10 +10,28 @@
  */
 
 const crypto = require('crypto');
+
+// Resolve a signing secret from the environment. When it is absent we generate an
+// ephemeral per-process value instead of shipping a public default: nothing forgeable
+// lives in the repo, but the value is not stable across restarts or instances.
+function resolveSigningSecret(envVar) {
+  const fromEnv = process.env[envVar];
+  if (typeof fromEnv === 'string' && fromEnv.trim().length > 0) {
+    return fromEnv.trim();
+  }
+  const ephemeral = crypto.randomBytes(32).toString('hex');
+  console.warn(
+    `[brahma] ${envVar} is not set. Generated an ephemeral per-process secret for this boot. ` +
+    `Anything signed before a restart will not verify after it, and two instances will not agree. ` +
+    `Set ${envVar} in the environment to keep it stable.`
+  );
+  return ephemeral;
+}
+
 const emailDispatcher = require('./emailDispatcher');
 
-// Master encryption key derivation (from ENV or secure deterministic fallback)
-const MASTER_SECRET = process.env.BRAHMA_VAULT_SECRET || 'brahma_sovereign_identity_master_key_2026';
+// Master encryption key derivation: env only, ephemeral when unset.
+const MASTER_SECRET = resolveSigningSecret('BRAHMA_VAULT_SECRET');
 const DERIVED_KEY = crypto.createHash('sha256').update(MASTER_SECRET).digest();
 
 class AgentIdentityService {
