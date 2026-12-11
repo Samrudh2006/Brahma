@@ -18,7 +18,8 @@ router.get('/status', (req, res) => {
       'Fable 5.1 Real-Time Q&A'
     ],
     webhookUrl: 'http://localhost:4000/api/whatsapp/webhook',
-    verifyToken: whatsappService.verifyToken,
+    // The verify token is a secret; it is never returned by this endpoint.
+    verifyTokenConfigured: Boolean(process.env.WHATSAPP_VERIFY_TOKEN),
     configured: Boolean(whatsappService.accessToken || whatsappService.twilioAccountSid)
   });
 });

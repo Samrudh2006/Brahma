@@ -7,8 +7,10 @@ const { exec } = require('child_process');
 
 class WebcmdService {
   constructor() {
-    this.token = process.env.WEBCMD_TOKEN || 'eyJwaWQiOjMxMjI4ODAsInNpZCI6MTI1ODg4MTI0MywiYXgiOiI2YzA0ZjU0OWQxMWMzZDE5ZGRjMmFmMTJkODY1MzRlMyIsInRzIjoxNzkwODU1NDUwLCJleHAiOjE3OTMyNzQ2NTB9.NLB46sCcRLRuTNvBlfJrfIbjzfsoSTDJZTdKkD1mqO8';
-    this.isAvailable = true;
+    // No fallback credential: the previously hardcoded token was a real signed
+    // credential (expired 2026-10-29) and has been removed from the repo.
+    this.token = (process.env.WEBCMD_TOKEN || '').trim();
+    this.isAvailable = this.token.length > 0;
   }
 
   /**

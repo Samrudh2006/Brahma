@@ -10,10 +10,27 @@
 
 const crypto = require('crypto');
 
+// Resolve a signing secret from the environment. When it is absent we generate an
+// ephemeral per-process value instead of shipping a public default: nothing forgeable
+// lives in the repo, but the value is not stable across restarts or instances.
+function resolveSigningSecret(envVar) {
+  const fromEnv = process.env[envVar];
+  if (typeof fromEnv === 'string' && fromEnv.trim().length > 0) {
+    return fromEnv.trim();
+  }
+  const ephemeral = crypto.randomBytes(32).toString('hex');
+  console.warn(
+    `[brahma] ${envVar} is not set. Generated an ephemeral per-process secret for this boot. ` +
+    `Anything signed before a restart will not verify after it, and two instances will not agree. ` +
+    `Set ${envVar} in the environment to keep it stable.`
+  );
+  return ephemeral;
+}
+
 class SovereignApprovalGate {
   constructor() {
     this.name = 'SovereignApprovalGate';
-    this.vaultSecret = process.env.BRAHMA_GATE_SECRET || 'brahma_sovereign_bastion_vault_hmac_secret_2026';
+    this.vaultSecret = resolveSigningSecret('BRAHMA_GATE_SECRET');
     this.consumedNonces = new Set();
   }
 
