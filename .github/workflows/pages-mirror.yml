@@ -3,7 +3,7 @@ name: Deploy fallback mirror to GitHub Pages
 # The live frontend is frozen on Antideploy: every deploy there returns 402 since
 # the free plan ended, so the host still serves an old build while master has
 # fixes it never received. This mirror publishes master to GitHub Pages under
-# /-Brahma/, so the current code has a host that can actually be updated.
+# /Brahma/, so the current code has a host that can actually be updated.
 #
 # The backend is not mirrored: it stays on Render at brahma-ai-hmcd.onrender.com,
 # and the build names it explicitly through VITE_API_URL. scripts/build-pages-mirror.mjs
@@ -34,11 +34,11 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npx vite build
         env:
-          VITE_BASE: /-Brahma/
+          VITE_BASE: /Brahma/
           VITE_API_URL: https://brahma-ai-hmcd.onrender.com
       - run: node scripts/build-pages-mirror.mjs
         env:
-          MIRROR_BASE: /-Brahma
+          MIRROR_BASE: /Brahma
       - name: Publish dist to the gh-pages branch
         env:
           MIRROR_TOKEN: ${{ secrets.GITHUB_TOKEN }}

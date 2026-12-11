@@ -2,13 +2,13 @@
 /**
  * Finish the GitHub Pages mirror build of the BRAHMA frontend.
  *
- * `vite build` with VITE_BASE=/-Brahma/ already rewrites everything it can see:
+ * `vite build` with VITE_BASE=/Brahma/ already rewrites everything it can see:
  * the entry script, the stylesheets, the icons and the manifest named in
  * index.html. What it cannot see is a path written as a plain string in app
  * code, and this app has 29 of those: portraits and backgrounds built as
  * '/assets/identities/...' in src/data/identities.js, src/components/ChatView.jsx,
  * SplashScreen.jsx, soundEffects.js and src/styles/index.css. On the live host
- * they resolve; under a /-Brahma/ base they 404 and the UI shows broken images.
+ * they resolve; under a /Brahma/ base they 404 and the UI shows broken images.
  *
  * So this script rewrites those strings in the built bundle, copies the shell
  * to 404.html so deep links resolve, and then fails the build if any
@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(repoRoot, "dist");
-const BASE = process.env.MIRROR_BASE || "/-Brahma";
+const BASE = process.env.MIRROR_BASE || "/Brahma";
 
 if (!existsSync(join(dist, "index.html"))) {
   console.error("dist/index.html is missing: run `vite build` first");
