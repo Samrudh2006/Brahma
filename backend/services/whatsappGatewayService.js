@@ -9,6 +9,24 @@
  * - Daily 8:00 AM Proactive Morning Briefing directly to WhatsApp
  */
 const axios = require('axios');
+const crypto = require('crypto');
+
+// Resolve a signing secret from the environment. When it is absent we generate an
+// ephemeral per-process value instead of shipping a public default: nothing forgeable
+// lives in the repo, but the value is not stable across restarts or instances.
+function resolveSigningSecret(envVar) {
+  const fromEnv = process.env[envVar];
+  if (typeof fromEnv === 'string' && fromEnv.trim().length > 0) {
+    return fromEnv.trim();
+  }
+  const ephemeral = crypto.randomBytes(32).toString('hex');
+  console.warn(
+    `[brahma] ${envVar} is not set. Generated an ephemeral per-process secret for this boot. ` +
+    `Anything signed before a restart will not verify after it, and two instances will not agree. ` +
+    `Set ${envVar} in the environment to keep it stable.`
+  );
+  return ephemeral;
+}
 const whisperService = require('./whisperService');
 const autonomousService = require('./autonomousWorkflowsService');
 const aiGateway = require('./aiGateway');
@@ -18,7 +36,7 @@ require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
 class WhatsAppGatewayService {
   constructor() {
-    this.verifyToken = process.env.WHATSAPP_VERIFY_TOKEN || 'brahma_sovereign_verify_token_2026';
+    this.verifyToken = resolveSigningSecret('WHATSAPP_VERIFY_TOKEN');
     this.accessToken = process.env.WHATSAPP_ACCESS_TOKEN || '';
     this.phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID || '';
     this.twilioAccountSid = process.env.TWILIO_ACCOUNT_SID || '';
