@@ -19,9 +19,15 @@ const defaultOrigins = [
   'http://localhost:4000'
 ];
 const rawCors = process.env.CORS_ORIGIN;
-const allowedOrigins = (rawCors && rawCors !== '*')
-  ? rawCors.split(',').map(s => s.trim())
-  : defaultOrigins;
+// The GitHub Pages mirror of this frontend (samrudh2006.github.io/-Brahma) has
+// no backend of its own, so it calls this API cross-origin. It is appended to
+// whatever CORS_ORIGIN the deployment sets, because that variable replaces the
+// default list rather than extending it.
+const MIRROR_ORIGINS = ['https://samrudh2006.github.io'];
+const allowedOrigins = [
+  ...((rawCors && rawCors !== '*') ? rawCors.split(',').map(s => s.trim()) : defaultOrigins),
+  ...MIRROR_ORIGINS,
+];
 
 // ─── Middleware ────────────────────────────────────────────────────────────────
 app.use(helmet({
