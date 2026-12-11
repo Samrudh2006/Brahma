@@ -3576,6 +3576,45 @@ async function runAllTests() {
   console.log(`🏁 TEST EXECUTION COMPLETE: ${testResults.passed}/${testResults.total} TESTS PASSED (${((testResults.passed/testResults.total)*100).toFixed(1)}%)`);
   console.log('═══════════════════════════════════════════════════════════════════\n');
 
+  // Write the run itself to disk, so the pass rate the README quotes is backed
+  // by an artifact this suite produced rather than a number typed by hand.
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    const crypto = require('crypto');
+    const dir = path.join(__dirname, '..', '.brahma', 'evidence');
+    fs.mkdirSync(dir, { recursive: true });
+    const categoryCounts = {};
+    for (const [cat, rows] of Object.entries(testResults.categories || {})) {
+      const list = Array.isArray(rows) ? rows : (rows && rows.tests) || [];
+      categoryCounts[cat] = {
+        total: list.length,
+        passed: list.filter((r) => r && r.status === 'PASS').length
+      };
+    }
+    const payload = {
+      taskId: 'full_suite_run_evidence',
+      taskTitle: 'Full-Spectrum Test Suite Run',
+      executedBy: 'node tests/comprehensive_test_suite.cjs',
+      command: 'npm run test:full',
+      timestamp: new Date().toISOString(),
+      total: testResults.total,
+      passed: testResults.passed,
+      failed: testResults.failed,
+      passRatePct: Number(((testResults.passed / testResults.total) * 100).toFixed(1)),
+      categories: categoryCounts,
+      categoryCount: Object.keys(categoryCounts).length
+    };
+    payload.evidenceHashSha256 = crypto
+      .createHash('sha256')
+      .update(JSON.stringify({ ...payload, evidenceHashSha256: undefined }))
+      .digest('hex');
+    fs.writeFileSync(path.join(dir, 'full_suite_run.json'), JSON.stringify(payload, null, 2) + '\n');
+    console.log(`Evidence written: .brahma/evidence/full_suite_run.json (${payload.passed}/${payload.total}, ${payload.categoryCount} categories)`);
+  } catch (err) {
+    console.error('Could not write suite evidence:', err.message);
+  }
+
   console.log(JSON.stringify(testResults, null, 2));
   process.exit(testResults.failed > 0 ? 1 : 0);
 }

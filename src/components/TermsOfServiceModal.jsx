@@ -151,7 +151,7 @@ export default function TermsOfServiceModal({ isOpen, onClose }) {
             4. Limitation of Liability & AI Outputs
           </h3>
           <p>
-            BRAHMA orchestrates frontier generative models and formal theorem provers (Lean 4). While rigorous verification heuristics are applied, AI outputs should be reviewed and verified by qualified professionals before deployment in life-critical, medical, or financial execution environments.
+            BRAHMA orchestrates frontier generative models, and formal theorem proving with Lean 4 is a stated target rather than a shipped capability. While rigorous verification heuristics are applied, AI outputs should be reviewed and verified by qualified professionals before deployment in life-critical, medical, or financial execution environments.
           </p>
 
           <h3 style={{ color: '#d4af37', fontFamily: "'Cinzel', serif", fontSize: '1rem', marginTop: '20px', marginBottom: '8px' }}>

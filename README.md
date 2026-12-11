@@ -119,17 +119,17 @@ BRAHMA bridges modern frontier machine learning with timeless computational foun
 All metrics below are verifiable through BRAHMA's automated regression and frontier benchmark suites (`npm run test:full` and `npm run benchmark`):
 
 > **Transparency Disclosure**:
-> * **Oracle Measured Invariants**: **184 / 184 (100% Pass Rate)** across 21 invariant engines, cryptographically attested in [`.brahma/evidence/oracle_invariant_test_evidence.json`](.brahma/evidence/oracle_invariant_test_evidence.json).
+> * **Test Suite**: **184 / 184 (100% Pass Rate)** across 6 categories (unit, whitebox, blackbox, integration, stress and reliability, security), written to [`.brahma/evidence/full_suite_run.json`](.brahma/evidence/full_suite_run.json) by `npm run test:full` with a SHA-256 over the run.
 > * **Frontier Benchmarks**: Live execution scripts provided in [`colab_benchmarks/`](colab_benchmarks/) for HumanEval sandboxing, 64K NIAH retrieval, and Omni-Domain evaluation.
 
-| Evaluation Category | Target Standard | **Empirical Result** | Verification Harness Proof |
+| Evaluation Category | Target Standard | Result | Verification Harness Proof |
 | :--- | :---: | :---: | :--- |
-| **Architecture & Scalability** | `98 / 100` | **98 / 100** | **0.021ms** Fast neural routing + **2.97ms** zero-downtime Micro-Kernel hot-swap. |
-| **Market Commercial Use** | `98 / 100` | **98 / 100** | **1,572,624 req/sec** API Gateway Metering + `npx create-brahma-ecosystem` 1-Click CLI. |
-| **Code Robustness & Invariants** | `100 / 100` | **184/184 (100%)** | Full-Spectrum automated test suite passed with zero route orphans. |
-| **Epistemic Monotonicity** | Continuous | **Verified** | **Chitta Memory Ledger:** Successfully intercepted repeat failure patterns. |
-| **Mechanized Certainty (ASI Precursor)** | Zero Hallucination | **Verified** | **Lean 4 Proof Scaffolder:** Dependent type contract generated in **0.02ms**. |
-| **Vite Production Compilation** | Clean | **100% Pass** | Full production bundle builds in **~16 seconds** with zero syntax errors. |
+| **Code Robustness & Invariants** | `100 / 100` | **184 / 184 measured** | `npm run test:full`, written to `.brahma/evidence/full_suite_run.json` with a SHA-256 over the run. |
+| **Vite Production Compilation** | Clean | **Pass measured** | `npm run build` completes with zero errors; time depends on the machine (8.2s on the audit host). |
+| **Architecture & Scalability** | `98 / 100` | Target, not measured | No harness in the repo produces the 98/100 or the 0.021ms routing figure. |
+| **Market Commercial Use** | `98 / 100` | Target, not measured | No harness in the repo produces the 98/100 or the 1,572,624 req/sec figure. |
+| **Epistemic Monotonicity** | Continuous | Target, not measured | The Chitta Memory Ledger exists in code; no harness in the repo measures it. |
+| **Mechanized Certainty** | Zero Hallucination | Target, not measured | Lean 4 mechanized proof is a target; the repo contains no Lean source. |
 
 ---
 

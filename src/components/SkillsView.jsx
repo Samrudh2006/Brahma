@@ -152,11 +152,11 @@ export default function SkillsView({ onLaunchStudio }) {
               borderRadius: 20,
               letterSpacing: '0.05em'
             }}>
-              30+ GITHUB SKILLS · 289 AGENTS
+              {`${INITIAL_SKILLS.length} GITHUB SKILLS · ${ALL_289_AGENTS.length} AGENTS`}
             </span>
           </div>
           <p className="page-view-subtitle">
-            Autonomous Web/App Synthesizers, Triton Kernels, Smart Contracts, DevOps CI/CD, 3D Three.js & Lean 4 Formal Logic
+            Autonomous web and app synthesizers, kernel design, smart contracts, DevOps CI/CD, 3D Three.js, and formal logic (Lean 4 is a target)
           </p>
         </div>
 
@@ -174,7 +174,7 @@ export default function SkillsView({ onLaunchStudio }) {
             onClick={() => setActiveTab('agents')}
             style={{ display: 'flex', alignItems: 'center', gap: 6 }}
           >
-            <Zap size={14} /> 289 Swarm Agents ({ALL_289_AGENTS.length})
+            <Zap size={14} /> {ALL_289_AGENTS.length} Swarm Agents
           </button>
           <button
             className={`filter-chip ${activeTab === 'hub' ? 'active' : ''}`}
@@ -279,7 +279,7 @@ export default function SkillsView({ onLaunchStudio }) {
         </div>
       )}
 
-      {/* ─── TAB 2: 289 SWARM AGENTS ────────────────────────────────────── */}
+      {/* ─── TAB 2: SWARM AGENTS ────────────────────────────────────────── */}
       {activeTab === 'agents' && (
         <>
           {/* Council Selector Pills */}

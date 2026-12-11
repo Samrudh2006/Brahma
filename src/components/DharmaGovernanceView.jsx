@@ -198,7 +198,7 @@ export default function DharmaGovernanceView() {
       {activeTab === 'formal-proofs' && (
         <div style={{ background: '#0a0f1c', border: '1px solid rgba(251, 191, 36, 0.2)', borderRadius: 14, padding: 24 }}>
           <h3 style={{ fontSize: '1.05rem', color: '#fbbf24', fontWeight: 800, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Scale size={18} /> Lean 4 Mechanized Proof Assertions
+            <Scale size={18} /> Invariant Assertion Log (Lean 4 is a target, not shipped)
           </h3>
           <pre style={{
             background: '#040711',

@@ -5,6 +5,9 @@ import {
   Plus, ChevronLeft, PanelLeftClose, PanelLeftOpen, Award, Image, Link2, Code, Smartphone, Shield, X, LayoutGrid
 } from 'lucide-react';
 import { getChatSessions } from '@utils/index';
+import { INITIAL_TOOLS } from '../data/toolsData';
+import { INITIAL_SKILLS } from '../data/skillsData';
+import { INITIAL_CONNECTIONS } from '../data/connections';
 import { useAuthStore } from '@store/index';
 
 import PwaInstallModal, { PwaInstallBadgeSvg } from '@components/PwaInstallModal';
@@ -12,7 +15,7 @@ import PwaInstallModal, { PwaInstallBadgeSvg } from '@components/PwaInstallModal
 export default function Sidebar({
   activePage,
   setActivePage,
-  unreadNotificationsCount = 3,
+  unreadNotificationsCount = 0,
   onOpenSettings,
   onOpenPrivacy,
   onOpenTerms,
@@ -119,11 +122,11 @@ export default function Sidebar({
     { id: 'image-studio',   glyph: '▧', title: 'CHITRA',       subtitle: 'AI Image Studio',        icon: Image,         hasChevron: true },
     { id: 'remote-gateway', glyph: '⌁', title: 'YANTRA',       subtitle: 'Daemon & Automations',   icon: Smartphone,    hasChevron: true },
     { id: 'board',          glyph: '◎', title: 'CHAKRAVYŪHA',  subtitle: 'Grandmaster Board',      icon: Award,         hasChevron: true },
-    { id: 'tools',          glyph: '⚒', title: 'ASTRA',        subtitle: 'Tools & Silicon (52)',   icon: Wrench,        hasChevron: true },
-    { id: 'skills',         glyph: '◇', title: 'VIDYĀ',        subtitle: 'Skills (30+)',           icon: Sparkles,      hasChevron: true },
-    { id: 'connections',    glyph: '⛓', title: 'SETU',         subtitle: 'Connections (12)',       icon: Link2,         hasChevron: true },
+    { id: 'tools',          glyph: '⚒', title: 'ASTRA',        subtitle: `Tools & Silicon (${INITIAL_TOOLS.length})`,   icon: Wrench,        hasChevron: true },
+    { id: 'skills',         glyph: '◇', title: 'VIDYĀ',        subtitle: `Skills (${INITIAL_SKILLS.length})`,           icon: Sparkles,      hasChevron: true },
+    { id: 'connections',    glyph: '⛓', title: 'SETU',         subtitle: `Connections (${INITIAL_CONNECTIONS.length})`,       icon: Link2,         hasChevron: true },
     { id: 'projects',       glyph: '▣', title: 'SAṄKALPA',     subtitle: 'Projects',               icon: Briefcase,     hasChevron: true },
-    { id: 'notifications',  glyph: '◉', title: 'DŪTAVĀHA',     subtitle: 'Notifications',          icon: Bell, badge: unreadNotificationsCount || 3, hasChevron: false },
+    { id: 'notifications',  glyph: '◉', title: 'DŪTAVĀHA',     subtitle: 'Notifications',          icon: Bell, badge: unreadNotificationsCount > 0 ? unreadNotificationsCount : null, hasChevron: false },
     { id: 'favorites',      glyph: '☆', title: 'PRIYA',        subtitle: 'Favorites',              icon: Star,          hasChevron: true },
     { id: 'scheduled',      glyph: '◷', title: 'KĀLACAKRA',    subtitle: 'Scheduled Tasks',        icon: Calendar,      hasChevron: true },
     { id: 'governance',     glyph: '☸', title: 'DHARMA',       subtitle: 'Governance & Invariants',icon: Shield,        hasChevron: true },

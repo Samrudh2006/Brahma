@@ -11,7 +11,7 @@ const DEFAULT_PROJECTS = [
   {
     id: 'proj_1',
     title: 'BitNet b1.58 Direct-to-Silicon Kernels',
-    description: 'Custom CUDA & Triton 1.58-bit ternary matrix multiplication kernels for 10x memory compression on Blackwell B200.',
+    description: 'Target: custom CUDA and Triton 1.58-bit ternary matmul kernels for 10x memory compression on Blackwell B200. No kernel code ships in this repo yet.',
     identity: 'kuvera',
     identityName: 'KUVERA',
     portrait: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&h=100&fit=crop&crop=faces',

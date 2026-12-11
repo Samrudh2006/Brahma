@@ -1,0 +1,39 @@
+{
+  "taskId": "full_suite_run_evidence",
+  "taskTitle": "Full-Spectrum Test Suite Run",
+  "executedBy": "node tests/comprehensive_test_suite.cjs",
+  "command": "npm run test:full",
+  "timestamp": "2026-12-11T23:26:19.530Z",
+  "total": 184,
+  "passed": 184,
+  "failed": 0,
+  "passRatePct": 100,
+  "categories": {
+    "unit": {
+      "total": 32,
+      "passed": 32
+    },
+    "whitebox": {
+      "total": 4,
+      "passed": 4
+    },
+    "blackbox": {
+      "total": 3,
+      "passed": 3
+    },
+    "integration": {
+      "total": 140,
+      "passed": 140
+    },
+    "stress_reliability": {
+      "total": 2,
+      "passed": 2
+    },
+    "security_pentest": {
+      "total": 3,
+      "passed": 3
+    }
+  },
+  "categoryCount": 6,
+  "evidenceHashSha256": "32b93f098cc3a8c8a1125cf14ce3d651f8bef8004ec1679d6b4b1fdcfd527222"
+}

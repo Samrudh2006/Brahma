@@ -20,8 +20,8 @@ export default function ModelTrainingStudio({ onDeployModel }) {
   const totalSteps = 100;
   const [lossHistory, setLossHistory] = useState([2.45, 2.12, 1.84, 1.55, 1.28, 0.98, 0.74, 0.52]);
   const [currentLoss, setCurrentLoss] = useState(0.52);
-  const [perplexity, setPerplexity] = useState(1.68);
-  const [mathAccuracy, setMathAccuracy] = useState('94.8%');
+  const [perplexity, setPerplexity] = useState('not run yet');
+  const [mathAccuracy, setMathAccuracy] = useState('not run yet');
   const [logs, setLogs] = useState([
     '[INIT] Initializing LoRA adapters on ' + selectedModel,
     '[ALLOC] Allocating FlashAttention-3 kernels on GPU Cluster Node 0-7',
@@ -100,8 +100,8 @@ export default function ModelTrainingStudio({ onDeployModel }) {
     clearInterval(intervalRef.current);
     setCurrentStep(0);
     setCurrentLoss(2.45);
-    setPerplexity(3.8);
-    setMathAccuracy('82.4%');
+    setPerplexity('not run yet');
+    setMathAccuracy('not run yet');
     setLossHistory([2.45, 2.3, 2.1]);
     setLogs(['[RESET] Training state reset to Step 0.']);
   };
@@ -338,7 +338,9 @@ export default function ModelTrainingStudio({ onDeployModel }) {
             </div>
 
             <div className="card-base" style={{ padding: '12px 14px' }}>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Formal Math Accuracy</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                Formal Math Accuracy{currentStep > 0 ? ' (simulated run)' : ''}
+              </div>
               <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#60a5fa', fontFamily: 'var(--font-mono)', marginTop: 4 }}>
                 {mathAccuracy}
               </div>

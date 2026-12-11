@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import JSZip from 'jszip';
+import { ALL_289_AGENTS } from '../data/agentsData';
 import {
   Code, Play, Sparkles, CheckCircle2, Layers, Cpu,
   Download, ExternalLink, Monitor, Tablet, Smartphone,
@@ -98,7 +99,7 @@ module.exports = app;`,
     <div class="card">
       <div class="card-icon">🧠</div>
       <div class="card-title">13 Supreme Councils</div>
-      <div class="card-desc">289+ domain agents orchestrate formal verification, CUDA kernels, and memory bounds.</div>
+      <div class="card-desc">{ALL_289_AGENTS.length} domain agents orchestrate formal verification, kernel design, and memory bounds.</div>
     </div>
     <div class="card">
       <div class="card-icon">⚡</div>
@@ -396,7 +397,7 @@ npm run dev
 
 ## Edge Deployment:
 - Deploy to Antideploy or static edge with zero configuration.
-- Generated with Lean 4 Mechanized Invariant Verification & Zero Mock Data.
+- Generated with invariant checks at build time; Lean 4 mechanized proof is a target, not shipped.
 `);
 
       const blob = await zip.generateAsync({ type: 'blob' });
