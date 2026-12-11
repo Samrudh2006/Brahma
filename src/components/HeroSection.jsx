@@ -461,6 +461,7 @@ export default function HeroSection({
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: '2px 8px' }}>
               <Languages size={12} color="#fbbf24" />
               <select
+                aria-label="Voice and reply language"
                 value={selectedVoiceLang}
                 onChange={(e) => setSelectedVoiceLang(e.target.value)}
                 style={{

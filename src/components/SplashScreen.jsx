@@ -110,6 +110,8 @@ export default function SplashScreen({ onComplete }) {
   return (
     <div
       className={`splash-container ${isFading ? 'fading-out' : ''}`}
+      role="region"
+      aria-label="BRAHMA intro"
       onClick={showPlayFallback ? handleManualPlay : undefined}
     >
       {/* ── 1. Sacred Header Overlay with Crystal-Clear Typography ── */}
@@ -186,7 +188,7 @@ export default function SplashScreen({ onComplete }) {
             onClick={toggleMute}
             className="splash-btn splash-btn-secondary"
             title={isMuted ? "Unmute Audio" : "Mute Audio"}
-            aria-label={isMuted ? "Unmute Audio" : "Mute Audio"}
+            aria-pressed={isMuted}
           >
             {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
             <span className="splash-btn-text">{isMuted ? 'Sound Off' : 'Sound On'}</span>

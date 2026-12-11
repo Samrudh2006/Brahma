@@ -1,12 +1,14 @@
 const CACHE_NAME = 'brahma-pwa-v3';
+// Relative to the service worker's own URL, so the same file works at the
+// Render root and under the /Brahma/ Pages mirror.
 const CORE_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/brahma-icon.png',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/icons/srsti.png'
+  './',
+  'index.html',
+  'manifest.json',
+  'brahma-icon.png',
+  'icon-192.png',
+  'icon-512.png',
+  'icons/srsti.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -39,7 +41,7 @@ self.addEventListener('fetch', (event) => {
   
   // Skip API and websocket streaming routes from static cache
   const url = new URL(event.request.url);
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/socket.io/')) {
+  if (url.pathname.includes('/api/') || url.pathname.includes('/socket.io/')) {
     return;
   }
 
@@ -66,7 +68,7 @@ self.addEventListener('fetch', (event) => {
         return networkResponse;
       }).catch(() => {
         if (event.request.mode === 'navigate') {
-          return caches.match('/index.html');
+          return caches.match('index.html');
         }
       });
     })

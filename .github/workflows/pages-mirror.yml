@@ -1,0 +1,54 @@
+name: Deploy fallback mirror to GitHub Pages
+
+# The live frontend is frozen on Antideploy: every deploy there returns 402 since
+# the free plan ended, so the host still serves an old build while master has
+# fixes it never received. This mirror publishes master to GitHub Pages under
+# /Brahma/, so the current code has a host that can actually be updated.
+#
+# The backend is not mirrored: it stays on Render at brahma-ai-hmcd.onrender.com,
+# and the build names it explicitly through VITE_API_URL. scripts/build-pages-mirror.mjs
+# rewrites the public-asset paths that vite cannot see and fails the build if any
+# root-absolute path or a missing backend host would ship.
+
+on:
+  push:
+    branches: [master, fallback/pages-mirror]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-mirror
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+        # npm ci fails here: package-lock.json is out of sync with package.json
+        # (missing @types/react and csstype). Install instead of clean-install.
+      - run: npx vite build
+        env:
+          VITE_BASE: /Brahma/
+          VITE_API_URL: https://brahma-ai-hmcd.onrender.com
+      - run: node scripts/build-pages-mirror.mjs
+        env:
+          MIRROR_BASE: /Brahma
+      - name: Publish dist to the gh-pages branch
+        env:
+          MIRROR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          git init -q -b gh-pages .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Mirror build of ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${MIRROR_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

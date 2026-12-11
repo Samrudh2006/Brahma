@@ -6,7 +6,9 @@ const express = require('express');
 const router = express.Router();
 const { exec } = require('child_process');
 const os = require('os');
+const fs = require('fs');
 const taskRecoveryManager = require('../services/taskRecoveryManager');
+const requireAuth = require('../middleware/requireAuth');
 
 // ─── 1. Live Web Search Engine ────────────────────────────────────────────────
 router.post('/search', async (req, res) => {
@@ -77,14 +79,18 @@ router.post('/search', async (req, res) => {
 });
 
 // ─── 2. Mobile-to-Laptop Remote Command & Automation Execution ────────────────
-router.post('/execute', (req, res) => {
+router.post('/execute', requireAuth, (req, res) => {
   const { command, autoNotify = false, emailRecipient } = req.body;
   if (!command) {
     return res.status(400).json({ error: 'Command or automation script is required' });
   }
 
   const startTime = Date.now();
-  const shell = process.platform === 'win32' ? 'powershell.exe' : '/bin/bash';
+  // The Render container has no /bin/bash; hard-coding it made every remote
+  // command fail with ENOENT. Use whichever shell actually exists.
+  const shell = process.platform === 'win32'
+    ? 'powershell.exe'
+    : (fs.existsSync('/bin/bash') ? '/bin/bash' : '/bin/sh');
 
   exec(command, { shell, timeout: 30000, maxBuffer: 1024 * 1024 * 5 }, (error, stdout, stderr) => {
     const durationMs = Date.now() - startTime;
@@ -142,7 +148,7 @@ router.get('/status', (req, res) => {
 });
 
 // ─── 4. Mail Notification Dispatch ───────────────────────────────────────────
-router.post('/notify-mail', (req, res) => {
+router.post('/notify-mail', requireAuth, (req, res) => {
   const { to, subject, message, priority = 'normal' } = req.body;
   if (!to || !message) {
     return res.status(400).json({ error: 'Recipient email and message body are required' });
@@ -172,7 +178,7 @@ router.get('/checkpoint', (req, res) => {
   });
 });
 
-router.post('/checkpoint', (req, res) => {
+router.post('/checkpoint', requireAuth, (req, res) => {
   const { id, command, type, status, metadata } = req.body;
   if (!id) {
     return res.status(400).json({ error: 'Task ID is required for checkpointing' });
@@ -191,7 +197,7 @@ router.post('/checkpoint', (req, res) => {
 });
 
 // ─── 6. Remote Cloud Gateway Sync (Offline Mode Backup) ────────────────────
-router.post('/sync-cloud', async (req, res) => {
+router.post('/sync-cloud', requireAuth, async (req, res) => {
   const { cloudServerUrl, taskPayload } = req.body;
   if (!taskPayload) {
     return res.status(400).json({ error: 'Task payload is required for cloud delegation' });
@@ -223,7 +229,7 @@ router.get('/inbox/threads', (req, res) => {
 });
 
 // POST /api/remote/inbox/triage — Submit inbound email for AI triage & draft reply
-router.post('/inbox/triage', async (req, res) => {
+router.post('/inbox/triage', requireAuth, async (req, res) => {
   try {
     const { from, subject, body } = req.body;
     if (!from || !body) return res.status(400).json({ error: 'from and body are required' });
@@ -248,7 +254,7 @@ router.get('/browser/recipes', (req, res) => {
 });
 
 // POST /api/remote/browser/execute — Execute multi-step headless browser workflow
-router.post('/browser/execute', async (req, res) => {
+router.post('/browser/execute', requireAuth, async (req, res) => {
   try {
     const { steps, options, workflowId } = req.body;
     if (!steps || !Array.isArray(steps) || steps.length === 0) {
@@ -262,7 +268,7 @@ router.post('/browser/execute', async (req, res) => {
 });
 
 // POST /api/remote/browser/schedule — Schedule 24/7 recurring browser routine
-router.post('/browser/schedule', (req, res) => {
+router.post('/browser/schedule', requireAuth, (req, res) => {
   try {
     const { routineId, name, recipeId, intervalMinutes, steps } = req.body;
     const result = yantraBrowser.scheduleRoutine({ routineId, name, recipeId, intervalMinutes, steps });
@@ -278,7 +284,7 @@ router.get('/browser/routines', (req, res) => {
 });
 
 // POST /api/remote/browser/cancel — Terminate a running 24/7 routine
-router.post('/browser/cancel', (req, res) => {
+router.post('/browser/cancel', requireAuth, (req, res) => {
   const { routineId } = req.body;
   if (!routineId) return res.status(400).json({ error: 'routineId is required' });
   res.json(yantraBrowser.cancelRoutine(routineId));

@@ -122,13 +122,13 @@ export default function LivingBackground({ theme }) {
   return (
     <div className="living-bg-root">
       {/* 1. Dynamic Parallax Background Artwork Layer */}
-      <div ref={bgLayerRef} className="living-bg-image" />
+      <div ref={bgLayerRef} className="living-bg-image" aria-hidden="true" />
 
       {/* 2. Central Subtle Breathing Aura */}
-      <div ref={auraLayerRef} className="living-bg-aura" />
+      <div ref={auraLayerRef} className="living-bg-aura" aria-hidden="true" />
 
       {/* 3. Floating Subtle Golden Embers / Stardust Particles */}
-      <canvas ref={canvasRef} className="living-bg-canvas" />
+      <canvas ref={canvasRef} className="living-bg-canvas" aria-hidden="true" />
 
       {/* 4. Vignette Overlay */}
       <div className="living-bg-vignette" />

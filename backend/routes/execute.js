@@ -1,8 +1,9 @@
 const router = require('express').Router();
 const codeRunner = require('../services/codeRunner');
+const requireAuth = require('../middleware/requireAuth');
 
 // POST /api/execute — runs code in sandbox
-router.post('/', async (req, res) => {
+router.post('/', requireAuth, async (req, res) => {
   const { code, language = 'javascript' } = req.body;
   if (!code) {
     return res.status(400).json({ error: 'Code content required' });

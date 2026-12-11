@@ -19,6 +19,20 @@ export default defineConfig({
       '@utils': path.resolve(__dirname, './src/utils'),
     }
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // One 1.7 MB entry chunk meant every code change re-downloaded React,
+        // the markdown renderer and the icon set. Split them so they cache
+        // across deploys and the entry stays small.
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'zustand'],
+          'vendor-markdown': ['react-markdown', 'remark-gfm', 'rehype-highlight', 'highlight.js'],
+          'vendor-icons': ['lucide-react'],
+        }
+      }
+    }
+  },
   server: {
     port: 3000,
     open: true,

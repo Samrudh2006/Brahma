@@ -71,7 +71,7 @@ export default function CookieConsentBanner({ onOpenPrivacy }) {
 
         <div style={{ flex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-            <h4
+            <h2
               style={{
                 fontFamily: "'Cinzel', serif",
                 fontSize: '1rem',
@@ -82,7 +82,7 @@ export default function CookieConsentBanner({ onOpenPrivacy }) {
               }}
             >
               Divine Privacy & Sovereignty Guard
-            </h4>
+            </h2>
             <button
               onClick={handleEssentialOnly}
               aria-label="Dismiss banner with essential cookies only"

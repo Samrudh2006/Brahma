@@ -6,20 +6,24 @@
  * 2. Microsoft PowerPoint (.pptx) 16:9 widescreen slide deck generation with styled layouts
  */
 
-import pptxgen from 'pptxgenjs';
-import {
-  Document,
-  Packer,
-  Paragraph,
-  TextRun,
-  HeadingLevel,
-  AlignmentType,
-  BorderStyle,
-  Table,
-  TableRow,
-  TableCell,
-  WidthType
-} from 'docx';
+// pptxgenjs (~1 MB) and docx are only needed when someone actually exports a
+// deck or a document. Loading them at module scope put both in the first-paint
+// bundle for every visitor who never exports anything, so they load on demand.
+let docxLib = null;
+let pptxLib = null;
+
+async function loadDocx() {
+  if (!docxLib) docxLib = await import('docx');
+  return docxLib;
+}
+
+async function loadPptx() {
+  if (!pptxLib) {
+    const mod = await import('pptxgenjs');
+    pptxLib = mod.default || mod;
+  }
+  return pptxLib;
+}
 
 /**
  * Trigger browser file download from Blob
@@ -55,6 +59,11 @@ function stripMarkdownDecorations(text) {
  */
 export async function exportToWordDocx(markdownText, documentTitle = 'Brahma AI Document') {
   if (!markdownText) return;
+
+  const {
+    Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, BorderStyle,
+    Table, TableRow, TableCell, WidthType
+  } = await loadDocx();
 
   const lines = markdownText.split('\n');
   const docChildren = [];
@@ -175,6 +184,7 @@ export async function exportToWordDocx(markdownText, documentTitle = 'Brahma AI 
  * Helper to split bold/regular text into docx TextRuns
  */
 function parseFormattedRuns(text) {
+  const TextRun = docxLib.TextRun;
   const runs = [];
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
 
@@ -207,6 +217,7 @@ function parseFormattedRuns(text) {
 export async function exportToPowerPoint(markdownText, presentationTitle = 'Brahma AI Presentation') {
   if (!markdownText) return;
 
+  const pptxgen = await loadPptx();
   const pptx = new pptxgen();
   pptx.layout = 'LAYOUT_16x9';
 
