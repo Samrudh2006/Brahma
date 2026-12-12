@@ -86,14 +86,14 @@ module.exports = app;`,
   <header>
     <div class="logo">⚡ Brahma Sovereign Engine</div>
     <div style="display: flex; gap: 10px;">
-      <button class="nav-btn" onclick="alert('Feature live: Swarm Orchestration ready!')">Documentation</button>
+      <button class="nav-btn" onclick="alert('Demo control: no documentation is connected.')">Documentation</button>
       <button class="nav-btn" style="background: #2563eb; color: #fff; border: none;" onclick="alert('Demo preview: deployment is not connected.')">Live Deploy</button>
     </div>
   </header>
   <div class="hero">
     <h1>Pixel Perfect Autonomous Web Platform</h1>
-    <p>Constructed in real-time through the BRAHMA Grandmaster Council with zero mock data, active hot reload, and full-stack backend APIs.</p>
-    <button class="btn-cta" onclick="alert('⚡ Real-time Sandbox Action Triggered!')">Launch Interactive Demo</button>
+    <p>Demo template. No model was called and nothing was built for this page.</p>
+    <button class="btn-cta" onclick="alert('Demo control: no sandbox is running.')">Launch Interactive Demo</button>
   </div>
   <div class="grid">
     <div class="card">
@@ -109,7 +109,7 @@ module.exports = app;`,
     <div class="card">
       <div class="card-icon">🛡️</div>
       <div class="card-title">Zero-Trust Shield</div>
-      <div class="card-desc">Active CSP, XSS sanitization, and mathematical invariants verified at compile time.</div>
+      <div class="card-desc">Sample copy for a demo template. No verification runs here.</div>
     </div>
   </div>
 </body>
