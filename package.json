@@ -39,7 +39,7 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "prettier": "^3.2.5",
     "puppeteer-core": "^25.12.0",
-    "vite": "^5.1.4"
+    "vite": "^8.4.2"
   },
   "overrides": {
     "image-size": "2.3.0"
