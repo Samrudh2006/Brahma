@@ -31,9 +31,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm install --no-audit --no-fund
-        # npm ci fails here: package-lock.json is out of sync with package.json
-        # (missing @types/react and csstype). Install instead of clean-install.
+      - run: npm ci --no-audit --no-fund
       - run: npx vite build
         env:
           VITE_BASE: /Brahma/
