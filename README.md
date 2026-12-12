@@ -6,7 +6,7 @@
 <h3 align="center">The Autonomous Multi-Agent Operating System, Level-4.2 Recursive AGI Engine, Research Supercluster & Full-Stack Application Synthesizer</h3>
 
 <p align="center">
-  <a href="https://brahma-web.antideploy.com"><img src="https://img.shields.io/badge/Live%20Web-brahma--web.antideploy.com-brightgreen.svg?style=for-the-badge&logo=vercel" alt="Live Web App"></a>
+  <a href="https://samrudh2006.github.io/Brahma/"><img src="https://img.shields.io/badge/Live%20Web-samrudh2006.github.io%2FBrahma-brightgreen.svg?style=for-the-badge&logo=github" alt="Live Web App"></a>
   <a href="https://brahma-ai-hmcd.onrender.com"><img src="https://img.shields.io/badge/Production%20API-Live%20on%20Render-blue.svg?style=for-the-badge&logo=render" alt="Production API"></a>
   <a href="https://github.com/Samrudh2006/Brahma/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-gold.svg?style=for-the-badge" alt="License"></a>
   <a href="https://github.com/Samrudh2006/Brahma/commits/master"><img src="https://img.shields.io/badge/Commits-Cryptographically%20Verified%20(Ed25519)-success.svg?style=for-the-badge&logo=github" alt="Cryptographically Verified"></a>

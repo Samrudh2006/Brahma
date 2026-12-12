@@ -1517,7 +1517,7 @@ npm run dev
                   This is BRAHMA's own site on Antideploy's edge. Nothing you build in this studio is deployed; the Deploy control is a demo.
                 </p>
                 <a
-                  href="https://brahma-web.antideploy.com"
+                  href="https://samrudh2006.github.io/Brahma/"
                   target="_blank"
                   rel="noreferrer"
                   style={{
@@ -1534,7 +1534,7 @@ npm run dev
                     boxShadow: '0 2px 10px rgba(16, 185, 129, 0.4)'
                   }}
                 >
-                  <ExternalLink size={14} /> Open Live: https://brahma-web.antideploy.com
+                  <ExternalLink size={14} /> Open Live: https://samrudh2006.github.io/Brahma/
                 </a>
               </div>
 

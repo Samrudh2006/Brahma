@@ -40,7 +40,7 @@ class NangoSyncService {
   /**
    * Create a unified Nango OAuth Connect Session
    */
-  createConnectSession({ integrationId, returnUrl = 'https://brahma-web.antideploy.com' }) {
+  createConnectSession({ integrationId, returnUrl = 'https://samrudh2006.github.io/Brahma/' }) {
     const provider = this.providers.find(p => p.id === integrationId) || { id: integrationId, name: integrationId };
     const sessionId = 'nango_sess_' + Date.now().toString(36);
     const connectUrl = `https://connect.nango.dev/connect?session_id=${sessionId}&provider=${provider.id}&return_url=${encodeURIComponent(returnUrl)}`;
