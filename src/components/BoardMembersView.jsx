@@ -585,7 +585,7 @@ export default function BoardMembersView({ onSelectIdentity, onSendPrompt, setAc
             SUPREME GRANDMASTER ADVISORY BOARD
           </div>
           <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', marginTop: '1px', opacity: 0.9 }}>
-            17 World Luminaries · Top 0.1% Standards · First-principles reasoning. Competing intelligence. Evidence over authority.
+            17 World Luminaries · First-principles reasoning. Competing intelligence. Evidence over authority.
           </div>
         </div>
 

@@ -87,7 +87,7 @@ module.exports = app;`,
     <div class="logo">⚡ Brahma Sovereign Engine</div>
     <div style="display: flex; gap: 10px;">
       <button class="nav-btn" onclick="alert('Feature live: Swarm Orchestration ready!')">Documentation</button>
-      <button class="nav-btn" style="background: #2563eb; color: #fff; border: none;" onclick="alert('Deploying directly to Cloud Edge...')">Live Deploy</button>
+      <button class="nav-btn" style="background: #2563eb; color: #fff; border: none;" onclick="alert('Demo preview: deployment is not connected.')">Live Deploy</button>
     </div>
   </header>
   <div class="hero">
@@ -781,6 +781,18 @@ npm run dev
         </div>
       </header>
 
+      {/* Demo mode disclosure */}
+      <div style={{
+        padding: '6px 16px',
+        background: 'rgba(251, 191, 36, 0.08)',
+        borderBottom: '1px solid rgba(251, 191, 36, 0.2)',
+        color: '#fbbf24',
+        fontSize: '0.72rem',
+        fontWeight: 600
+      }}>
+        Demo mode: this preview is a fixed template, not model output. Connect a provider key to generate real apps.
+      </div>
+
       {/* ══════════════════════════════════════════════════════════════════
          PROJECT SWITCHER MODAL / MENU
          ══════════════════════════════════════════════════════════════════ */}
@@ -959,7 +971,7 @@ npm run dev
                 Ready to continue
               </div>
               <p style={{ fontSize: '0.76rem', color: '#8b949e', lineHeight: 1.4, marginBottom: 12 }}>
-                All {ALL_289_AGENTS.length} domain swarm agents verified. Sandboxed container ready for live directives.
+                Demo workspace. No agents ran and no model was called.
               </p>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
                 <button
@@ -1502,7 +1514,7 @@ npm run dev
                   <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>HTTP 200 · Live</span>
                 </div>
                 <p style={{ fontSize: '0.78rem', color: '#cbd5e1', marginBottom: 12, lineHeight: 1.4 }}>
-                  Your application matrix is live and verified on the Antideploy global edge network with instant DNS & SSL.
+                  This is BRAHMA's own site on Antideploy's edge. Nothing you build in this studio is deployed; the Deploy control is a demo.
                 </p>
                 <a
                   href="https://brahma-web.antideploy.com"

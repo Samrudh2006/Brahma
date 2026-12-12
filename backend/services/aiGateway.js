@@ -326,15 +326,15 @@ Active pills: ${JSON.stringify(pills)}${searchContext ? `\n\n${searchContext}` :
 
   async streamGroq(messages, model, apiKey, onChunk) {
     const modelMap = {
-      'deepseek-r1': 'deepseek-r1-distill-llama-70b',
-      'llama-3-3-70b': 'llama-3.3-70b-versatile',
-      'llama-3-1-8b': 'llama-3.1-8b-instant',
-      'qwen-2-5-coder-32b': 'llama-3.3-70b-versatile',
-      'gpt-oss-120b': 'llama-3.3-70b-versatile',
-      'gpt-oss-20b': 'llama-3.1-8b-instant',
-      'qwen3.8-27b': 'llama-3.3-70b-versatile'
+      'deepseek-r1': 'openai/gpt-oss-20b',
+      'llama-3-3-70b': 'openai/gpt-oss-20b',
+      'llama-3-1-8b': 'openai/gpt-oss-20b',
+      'qwen-2-5-coder-32b': 'openai/gpt-oss-20b',
+      'gpt-oss-120b': 'openai/gpt-oss-20b',
+      'gpt-oss-20b': 'openai/gpt-oss-20b',
+      'qwen3.8-27b': 'openai/gpt-oss-20b'
     };
-    const targetModel = modelMap[model] || 'llama-3.3-70b-versatile';
+    const targetModel = modelMap[model] || 'openai/gpt-oss-20b';
 
     const response = await axios.post(
       'https://api.groq.com/openai/v1/chat/completions',
@@ -377,7 +377,7 @@ Active pills: ${JSON.stringify(pills)}${searchContext ? `\n\n${searchContext}` :
       generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
     };
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent?key=${apiKey}&alt=sse`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:streamGenerateContent?key=${apiKey}&alt=sse`;
 
     const response = await axios.post(url, body, {
       headers: { 'Content-Type': 'application/json' },

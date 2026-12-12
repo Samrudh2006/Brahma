@@ -623,6 +623,17 @@ export default function AuthModal({ isOpen, onClose }) {
             </button>
           </div>
 
+          {/* What a guest can and cannot do */}
+          <div style={{
+            fontSize: '0.68rem',
+            color: '#94a3b8',
+            lineHeight: 1.4,
+            marginBottom: 4,
+            textAlign: 'center'
+          }}>
+            Guests can browse everything. Chat, code execution and generation need a provider key.
+          </div>
+
           {/* Footer Security Guarantee */}
           <div style={{
             textAlign: 'center',

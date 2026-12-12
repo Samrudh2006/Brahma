@@ -49,6 +49,7 @@ export default function ImageGenerationStudio({ onClose, onSendToChat }) {
   const [aspectRatio, setAspectRatio] = useState('1:1');
   const [guidance, setGuidance] = useState(7.5);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [genError, setGenError] = useState('');
   const [generatedImage, setGeneratedImage] = useState(CURATED_GALLERY[0]);
   const [copied, setCopied] = useState(false);
   const [gallery, setGallery] = useState(CURATED_GALLERY);
@@ -56,6 +57,7 @@ export default function ImageGenerationStudio({ onClose, onSendToChat }) {
   const handleGenerate = async () => {
     if (!prompt.trim()) return;
     setIsGenerating(true);
+    setGenError('');
     try {
       const res = await fetch(`${API_BASE}/images/generate`, {
         method: 'POST',
@@ -69,15 +71,14 @@ export default function ImageGenerationStudio({ onClose, onSendToChat }) {
           title: prompt.slice(0, 32),
           prompt,
           style: selectedStyle,
-          url: data.imageUrl,
-          resolution: data.resolution,
-          latency: data.latencyMs + 'ms'
+          url: data.imageUrl
         };
         setGeneratedImage(newArt);
         setGallery(prev => [newArt, ...prev]);
       }
     } catch (err) {
       console.error('Image generation error:', err);
+      setGenError('Could not load a demo image. The backend did not answer.');
     } finally {
       setIsGenerating(false);
     }
@@ -125,10 +126,10 @@ export default function ImageGenerationStudio({ onClose, onSendToChat }) {
             <h2 style={{ margin: 0, fontSize: '1.1rem', color: '#fbbf24', display: 'flex', alignItems: 'center', gap: 8 }}>
               Divine AI Image & Visual Asset Generation Studio
               <span style={{ fontSize: '0.65rem', padding: '2px 8px', borderRadius: 10, background: 'rgba(34, 197, 94, 0.15)', color: '#4ade80', border: '1px solid rgba(34, 197, 94, 0.3)', fontWeight: 700 }}>
-                FLUX.1 / SD 3.5 TURBO
+                DEMO STOCK LIBRARY
               </span>
             </h2>
-            <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>High-Fidelity Text-to-Image Synthesis with Cosmic Sacred Aesthetics</div>
+            <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Demo images from a stock library. No image model is connected.</div>
           </div>
         </div>
 
@@ -145,7 +146,7 @@ export default function ImageGenerationStudio({ onClose, onSendToChat }) {
             className="primary-btn"
             style={{ padding: '6px 14px', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: 4 }}
           >
-            <Download size={13} /> Download 8K Image
+            <Download size={13} /> Download Image
           </button>
           {onClose && (
             <button
@@ -255,7 +256,7 @@ export default function ImageGenerationStudio({ onClose, onSendToChat }) {
             style={{ width: '100%', padding: '12px', fontSize: '0.9rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 10 }}
           >
             <Wand2 size={16} />
-            {isGenerating ? 'Synthesizing Neural Art...' : 'Generate Image ⚡'}
+            {isGenerating ? 'Loading demo image...' : 'Load Demo Image ⚡'}
           </button>
         </div>
 
@@ -277,8 +278,8 @@ export default function ImageGenerationStudio({ onClose, onSendToChat }) {
             {isGenerating ? (
               <div style={{ textAlign: 'center', color: '#fbbf24' }}>
                 <RefreshCw size={36} style={{ animation: 'spin 1.5s linear infinite', marginBottom: 12 }} />
-                <div style={{ fontSize: '1rem', fontWeight: 600 }}>Synthesizing 8K Photorealistic Latents...</div>
-                <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 4 }}>FLUX.1-Dev Diffusion Steps (28/28)</div>
+                <div style={{ fontSize: '1rem', fontWeight: 600 }}>Loading a demo image...</div>
+                <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 4 }}>Stock library, no model connected</div>
               </div>
             ) : generatedImage ? (
               <img
@@ -292,7 +293,7 @@ export default function ImageGenerationStudio({ onClose, onSendToChat }) {
                 }}
               />
             ) : (
-              <div style={{ color: '#94a3b8' }}>Type a prompt and click Generate</div>
+              <div style={{ color: '#94a3b8' }}>{genError || 'Type a prompt and click Generate'}</div>
             )}
 
             {generatedImage && !isGenerating && (
@@ -312,7 +313,7 @@ export default function ImageGenerationStudio({ onClose, onSendToChat }) {
                   <div style={{ fontSize: '0.75rem', color: '#cbd5e1', maxWidth: 600 }}>{generatedImage.prompt}</div>
                 </div>
                 <span style={{ fontSize: '0.7rem', color: '#4ade80', background: 'rgba(34,197,94,0.15)', padding: '2px 8px', borderRadius: 8 }}>
-                  {generatedImage.resolution || '1024x1024'}
+                  Demo image from a stock library. Connect an image model to generate.
                 </span>
               </div>
             )}

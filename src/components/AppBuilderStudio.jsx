@@ -459,11 +459,11 @@ export default function AppBuilderStudio({ onClose }) {
 <body>
   <div class="box">
     <h1>🚀 ${customPrompt}</h1>
-    <p>Synthesized by BRAHMA Autonomous Full-Stack App Builder with Live Execution Sandbox.</p>
+    <p>Demo template generated locally by the studio. No model was called and nothing was verified.</p>
     <div class="counter" id="count">State Count: 0</div>
     <div class="interactive-area">
       <button class="btn" onclick="document.getElementById('count').innerText = 'State Count: ' + (++cnt)">Increment State ⚡</button>
-      <button class="btn" style="background:#38bdf8;" onclick="alert('App verified with 0 discrepancies!')">Verify Integrity</button>
+      <button class="btn" style="background:#38bdf8;" onclick="alert('Demo control: no verification runs here.')">Verify Integrity</button>
     </div>
   </div>
   <script>

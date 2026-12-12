@@ -50,9 +50,8 @@ router.post('/generate', async (req, res) => {
       aspectRatio,
       guidanceScale: guidance,
       seed: generatedSeed,
-      latencyMs: (Math.random() * 400 + 720).toFixed(0),
-      resolution: aspectRatio === '16:9' ? '1920x1080' : (aspectRatio === '9:16' ? '1080x1920' : '1024x1024'),
-      engine: 'FLUX.1-Dev / Stable Diffusion 3.5 Turbo Matrix'
+      engine: 'demo-stock-library',
+      note: 'Demo image from a stock library. No image model is connected on this deployment.'
     });
   }, 900);
 });
