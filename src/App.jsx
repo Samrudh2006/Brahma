@@ -295,7 +295,7 @@ export default function App() {
         // like an answer and hide a backend that is down.
         const failureMsg = {
           sender: 'assistant',
-          text: '**The backend did not answer.**\n\nBrahma chat could not reach its API, so nothing was generated for this message. The service may be starting up or down. Try again in a moment.',
+          text: '**The backend did not answer.**\n\nBrahma chat could not reach its API, so nothing was generated for this message. The service that hosts it is suspended, so retrying will not help until it is resumed.',
           identity: currentIdentity,
           timestamp: new Date().toISOString(),
         };
@@ -353,6 +353,12 @@ export default function App() {
       />
 
       <main className="main-workspace">
+        {!backendOnline && (
+          <div role="status" className="backend-offline-notice">
+            Brahma’s API is not answering. The service that hosts it is suspended, so chat cannot reply
+            until it is resumed. Nothing you type is sent anywhere.
+          </div>
+        )}
         {activePage !== 'app-builder' && (
           <Header
             currentIdentity={currentIdentity}
