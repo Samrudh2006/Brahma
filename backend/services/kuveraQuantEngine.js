@@ -18,8 +18,31 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
+const SESSION_SECRET_ENV = 'BRAHMA_KUVERA_SESSION_SECRET';
+const MIN_SESSION_SECRET_LENGTH = 32;
+
+// The trading-session signing key is read from the environment and nowhere else.
+// There is deliberately no default: a key committed to this public repo would let
+// any deployment that does not override it sign real session limits, and the
+// signature check would then pass for anyone who has the repo.
+function requireSessionSecret() {
+  const raw = process.env[SESSION_SECRET_ENV];
+  const secret = typeof raw === 'string' ? raw.trim() : '';
+  if (secret.length < MIN_SESSION_SECRET_LENGTH) {
+    throw new Error(
+      `[brahma] ${SESSION_SECRET_ENV} is not set or is shorter than ${MIN_SESSION_SECRET_LENGTH} characters. ` +
+      'The Kuvera quant engine signs trading sessions with this key, so it refuses to start without one. ' +
+      `Set ${SESSION_SECRET_ENV} to a random value of at least ${MIN_SESSION_SECRET_LENGTH} characters in the environment.`
+    );
+  }
+  return secret;
+}
+
 class KuveraQuantEngine {
   constructor() {
+    // Fail here, at startup, rather than signing with anything that is not the
+    // deployment's own secret.
+    this.sessionSecret = requireSessionSecret();
     this.ledgerDir = path.resolve(process.cwd(), '.brahma', 'ledger');
     this.ledgerFile = path.join(this.ledgerDir, 'trades.jsonl');
     this.memoryLedger = [];
@@ -165,9 +188,9 @@ class KuveraQuantEngine {
     maxNotionalPerTrade = 50000,
     maxDailyLoss = 10000,
     maxLeverage = 2.0,
-    validDurationSeconds = 3600,
-    secretKey = 'brahma_sovereign_quant_secret_vault_key'
+    validDurationSeconds = 3600
   } = {}) {
+    const secretKey = this.sessionSecret;
     const now = Math.floor(Date.now() / 1000);
     const sessionId = `qsess_${now}_${crypto.randomBytes(4).toString('hex')}`;
     
@@ -199,9 +222,9 @@ class KuveraQuantEngine {
   async executeTradeOrder({
     session,
     order,
-    liveAuthorized = false,
-    secretKey = 'brahma_sovereign_quant_secret_vault_key'
+    liveAuthorized = false
   }) {
+    const secretKey = this.sessionSecret;
     const now = Math.floor(Date.now() / 1000);
 
     if (!session || !session.sessionId || !session.signature) {
@@ -533,15 +556,13 @@ class KuveraQuantEngine {
     broker = 'ALPACA',
     order,
     session,
-    liveAuthorized = false,
-    secretKey = 'brahma_sovereign_quant_secret_vault_key'
+    liveAuthorized = false
   }) {
     // Step 1: Enforce Sovereign Policy Bounds
     const executionResult = await this.executeTradeOrder({
       session,
       order,
-      liveAuthorized,
-      secretKey
+      liveAuthorized
     });
 
     if (!executionResult.success) {
@@ -648,8 +669,7 @@ class KuveraQuantEngine {
     session,
     order,
     liveAuthorized = false,
-    riskGateCheck = null,
-    secretKey = 'brahma_sovereign_quant_secret_vault_key'
+    riskGateCheck = null
   }) {
     const startTime = Date.now();
     try {
@@ -672,7 +692,7 @@ class KuveraQuantEngine {
       }
 
       // If risk check passes without exception, proceed to signed order execution
-      return await this.executeTradeOrder({ session, order, liveAuthorized, secretKey });
+      return await this.executeTradeOrder({ session, order, liveAuthorized });
     } catch (err) {
       // FAIL-CLOSED INVARIANT: Any exception MUST block position entry
       return {
