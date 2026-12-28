@@ -12,6 +12,13 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
+// The Kuvera quant engine takes its trading-session signing key from the
+// environment and refuses to load without one. This suite signs and verifies
+// sessions in a single process, so a random per-run key is enough.
+if (!process.env.BRAHMA_KUVERA_SESSION_SECRET) {
+  process.env.BRAHMA_KUVERA_SESSION_SECRET = require('crypto').randomBytes(32).toString('hex');
+}
+
 const reactLoop = require('../backend/services/reactLoopEngine');
 const publicApis = require('../backend/services/publicApisService');
 const securityShield = require('../backend/middleware/securityShield');
